@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="midnight-gold">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy New Year 2027 — Midnight Countdown</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Outfit:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Layered Night Sky Background -->
+  <div class="sky-backdrop" aria-hidden="true">
+    <div class="aurora aurora-1"></div>
+    <div class="aurora aurora-2"></div>
+    <div class="stars-layer" id="starsLayer"></div>
+  </div>
+
+  <!-- Interactive 2027 Goal Stars -->
+  <div class="goal-stars-layer" id="goalStarsLayer"></div>
+
+  <!-- Fullscreen Fireworks & Confetti Canvas -->
+  <canvas id="fireworksCanvas" aria-hidden="true"></canvas>
+
+  <!-- Silhouetted City Skyline & Water Reflection -->
+  <div class="horizon" aria-hidden="true">
+    <svg class="skyline" viewBox="0 0 1440 200" preserveAspectRatio="none">
+      <path
+        class="skyline-back"
+        d="M0,200 L0,145 L35,145 L35,110 L75,110 L75,150 L110,150 L110,85 L155,85 L155,135 L195,135 L195,70 L215,50 L235,70 L235,140 L280,140 L280,100 L330,100 L330,155 L370,155 L370,90 L420,90 L420,130 L460,130 L460,55 L505,55 L505,140 L555,140 L555,110 L600,110 L600,150 L645,150 L645,75 L695,75 L695,135 L740,135 L740,42 L760,22 L780,42 L780,130 L830,130 L830,95 L880,95 L880,145 L925,145 L925,80 L975,80 L975,140 L1020,140 L1020,65 L1065,65 L1065,135 L1110,135 L1110,105 L1160,105 L1160,150 L1205,150 L1205,78 L1255,78 L1255,130 L1300,130 L1300,92 L1350,92 L1350,145 L1395,145 L1395,112 L1440,112 L1440,200 Z"
+      />
+      <path
+        class="skyline-front"
+        d="M0,200 L0,165 L50,165 L50,130 L95,130 L95,168 L140,168 L140,115 L185,115 L185,160 L245,160 L245,125 L295,125 L295,170 L350,170 L350,120 L400,120 L400,162 L450,162 L450,105 L510,105 L510,168 L570,168 L570,135 L625,135 L625,165 L680,165 L680,110 L735,110 L735,160 L795,160 L795,122 L855,122 L855,166 L910,166 L910,118 L965,118 L965,162 L1030,162 L1030,108 L1085,108 L1085,168 L1140,168 L1140,128 L1195,128 L1195,165 L1260,165 L1260,114 L1320,114 L1320,160 L1380,160 L1380,135 L1440,135 L1440,200 Z"
+      />
+      <g id="skylineWindows"></g>
+    </svg>
+    <div class="water-reflection"></div>
+  </div>
+
+  <!-- Top Controls Bar -->
+  <header class="top-bar">
+    <div class="brand-badge">
+      <span class="pulse-dot"></span>
+      <span id="locationTime">Local Time</span>
+    </div>
+
+    <div class="controls-group">
+      <button class="icon-btn" id="topLaunchBtn" title="Launch Fireworks (Space)">
+        <span class="btn-icon">🚀</span>
+        <span class="btn-label">Launch</span>
+      </button>
+
+      <button class="icon-btn" id="toggleCardBtn" title="Hide/Show Countdown Card (H)" aria-pressed="false">
+        <span class="btn-icon" id="toggleCardIcon">👁️</span>
+        <span class="btn-label" id="toggleCardLabel">Hide Card</span>
+      </button>
+
+      <button class="icon-btn" id="themeBtn" title="Switch Theme (T)">
+        <span class="btn-icon">✦</span>
+        <span class="btn-label" id="themeLabel">Midnight Gold</span>
+      </button>
+
+      <button class="icon-btn" id="soundBtn" title="Toggle Sound (M)" aria-pressed="false">
+        <span class="btn-icon" id="soundIcon">🔇</span>
+        <span class="btn-label">Sound</span>
+      </button>
+
+      <button class="icon-btn" id="fullscreenBtn" title="Fullscreen (F)" aria-pressed="false">
+        <span class="btn-icon">⛶</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Centerpiece -->
+  <main class="stage">
+    <!-- Countdown View -->
+    <section class="glass-card countdown-card" id="countdownSection">
+      <p class="eyebrow">COUNTING DOWN TO</p>
+      <h1 class="hero-year" id="targetYearHeading">2027</h1>
+      <p class="subtitle" id="wishDisplay">
+        May the new year bring light, joy, and unforgettable moments.
+      </p>
+
+      <div class="countdown-grid" role="timer" aria-live="polite">
+        <div class="time-unit">
+          <div class="digit-box">
+            <span class="digit" id="days">00</span>
+          </div>
+          <span class="unit-label">Days</span>
+        </div>
+        <div class="separator" aria-hidden="true">:</div>
+        <div class="time-unit">
+          <div class="digit-box">
+            <span class="digit" id="hours">00</span>
+          </div>
+          <span class="unit-label">Hours</span>
+        </div>
+        <div class="separator" aria-hidden="true">:</div>
+        <div class="time-unit">
+          <div class="digit-box">
+            <span class="digit" id="minutes">00</span>
+          </div>
+          <span class="unit-label">Minutes</span>
+        </div>
+        <div class="separator" aria-hidden="true">:</div>
+        <div class="time-unit">
+          <div class="digit-box seconds-box">
+            <span class="digit" id="seconds">00</span>
+          </div>
+          <span class="unit-label">Seconds</span>
+        </div>
+      </div>
+
+      <!-- Day Progress Bar -->
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <span>New Year's Eve Progress</span>
+          <span id="progressPercent">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+
+      <!-- Interactive Action Buttons -->
+      <div class="action-row">
+        <button class="primary-btn" id="volleyBtn">
+          <span>✨ Launch Fireworks</span>
+        </button>
+        <button class="secondary-btn" id="previewBtn">
+          <span>🎉 Preview Midnight</span>
+        </button>
+        <button class="secondary-btn" id="editWishBtn">
+          <span>✍️ Edit Wish</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Dramatic Final 10-Second Sky Countdown -->
+    <section class="final-countdown hidden" id="finalCountdownOverlay" aria-live="assertive">
+      <p class="final-label">GET READY</p>
+      <div class="final-number" id="finalCountdownNumber">10</div>
+    </section>
+
+    <!-- Midnight Celebration View -->
+    <section class="glass-card celebration-card hidden" id="celebrationSection">
+      <div class="celebration-badge">★ MIDNIGHT HAS ARRIVED ★</div>
+      <h1 class="celebration-title">
+        Happy New Year
+        <span class="celebration-year" id="celebrationYear">2027</span>
+      </h1>
+      <p class="celebration-wish" id="celebrationWish">
+        May the new year bring light, joy, and unforgettable moments.
+      </p>
+      <div class="action-row">
+        <button class="primary-btn" id="finaleBtn">
+          <span>🎇 Grand Finale Volley</span>
+        </button>
+        <button class="secondary-btn" id="backToCountdownBtn">
+          <span>⏱ Back to Countdown</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Hint Footer -->
+  <footer class="bottom-hint">
+    <span>Click or tap anywhere in the sky to launch fireworks</span>
+    <span class="dot-sep">•</span>
+    <span>Keys: <kbd>Space</kbd> Volley &nbsp;<kbd>H</kbd> Hide Card &nbsp;<kbd>F</kbd> Fullscreen &nbsp;<kbd>M</kbd> Sound &nbsp;<kbd>T</kbd> Theme</span>
+  </footer>
+
+  <!-- Custom Wish Modal -->
+  <div class="modal-backdrop hidden" id="wishModal" role="dialog" aria-modal="true" aria-labelledby="wishModalTitle">
+    <div class="glass-card modal-card">
+      <h2 id="wishModalTitle">Personalize Your New Year Wish</h2>
+      <p class="modal-desc">Write a message to display on your countdown &amp; midnight celebration screen.</p>
+      <input
+        type="text"
+        id="wishInput"
+        maxlength="110"
+        placeholder="e.g., Wishing everyone health, peace, and magic in 2027!"
+      />
+      <div class="modal-actions">
+        <button class="secondary-btn" id="cancelWishBtn">Cancel</button>
+        <button class="secondary-btn" id="saveWishBtn">Save Wish</button>
+        <button class="primary-btn" id="releaseLanternBtn">🏮 Save &amp; Release Lantern</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Goal Star Modal -->
+  <div class="modal-backdrop hidden" id="goalModal" role="dialog" aria-modal="true" aria-labelledby="goalModalTitle">
+    <div class="glass-card modal-card">
+      <h2 id="goalModalTitle">Add a 2027 Goal Star ⭐</h2>
+      <p class="modal-desc">Place a glowing star in the night sky for one of your 2027 goals. Hover or tap any gold star to read it.</p>
+      <input
+        type="text"
+        id="goalInput"
+        maxlength="70"
+        placeholder="e.g., Launch my dream project in 2027"
+      />
+      <div class="modal-actions">
+        <button class="secondary-btn" id="clearGoalsBtn">Clear Stars</button>
+        <button class="secondary-btn" id="cancelGoalBtn">Cancel</button>
+        <button class="primary-btn" id="saveGoalBtn">⭐ Place Star</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="audio.js"></script>
+  <script src="fireworks.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
