@@ -248,6 +248,13 @@
       els.wishDisplay.textContent = text;
       els.celebrationWish.textContent = text;
       localStorage.setItem('ny_custom_wish', text);
+      fetch('save-wish.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ wish: text }),
+      }).catch(() => {
+        // Static hosts (Vercel / file://) keep using localStorage
+      });
     }
     els.wishModal.classList.add('hidden');
     return text;
@@ -289,19 +296,18 @@
   if (savedWish) {
     els.wishDisplay.textContent = savedWish;
     els.celebrationWish.textContent = savedWish;
-  } else {
-    fetch('wish.json')
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => {
-        if (data && typeof data.wish === 'string' && data.wish.trim()) {
-          els.wishDisplay.textContent = data.wish.trim();
-          els.celebrationWish.textContent = data.wish.trim();
-        }
-      })
-      .catch(() => {
-        // Fallback to default HTML text when opened directly via file://
-      });
   }
+  fetch(`wish.json?t=${Date.now()}`)
+    .then((res) => (res.ok ? res.json() : null))
+    .then((data) => {
+      if (data && typeof data.wish === 'string' && data.wish.trim()) {
+        els.wishDisplay.textContent = data.wish.trim();
+        els.celebrationWish.textContent = data.wish.trim();
+      }
+    })
+    .catch(() => {
+      // Fallback to localStorage / HTML text when opened directly via file://
+    });
 
   els.editWishBtn.addEventListener('click', () => {
     els.wishInput.value = els.wishDisplay.textContent.trim();
